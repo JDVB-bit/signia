@@ -6,14 +6,15 @@ otro adaptador, sin tocar dominio ni aplicacion.
 
 Distribucion en disco (ver plan, Fase 2):
 
-    <raiz>/crudo/aisladas/<etiqueta>/<sesion>-<n>.json
-    <raiz>/crudo/frases/<sesion>-<n>.json
+    <raiz>/crudo/aisladas/<etiqueta>/<sesion>-<uuid>.json
+    <raiz>/crudo/frases/<sesion>-<uuid>.json
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Iterator
+from uuid import uuid4
 
 from ..dominio.contrato import TIPO_AISLADA, TIPO_FRASE
 from ..dominio.entidades import Muestra
@@ -27,9 +28,8 @@ CARPETA_CRUDO = "crudo"
 CARPETA_AISLADAS = "aisladas"
 CARPETA_FRASES = "frases"
 
-#: Extension y numero de digitos del consecutivo de cada fichero.
+#: Extension de los ficheros de muestra.
 EXTENSION = ".json"
-DIGITOS_CONSECUTIVO = 4
 
 
 class RepositorioMuestrasEnDisco:
@@ -57,24 +57,20 @@ class RepositorioMuestrasEnDisco:
     # --- ✍️ Puerto de escritura -------------------------------------------------
 
     def guardar(self, muestra: Muestra) -> str:
-        """Guarda la muestra y devuelve su identificador (nombre sin extension)."""
+        """Guarda la muestra y devuelve su identificador unico (UUID4).
+
+        Usa UUID4 para evitar colisiones en escrituras concurrentes.
+        El formato del fichero es: <sesion_saneada>-<uuid4>.json
+        """
         etiqueta = muestra.glosas[0] if muestra.tipo == TIPO_AISLADA else None
         carpeta = self.carpeta_de(muestra.tipo, etiqueta)
         carpeta.mkdir(parents=True, exist_ok=True)
 
         prefijo = sanear(muestra.sesion)
-        consecutivo = len(list(carpeta.glob(f"{prefijo}-*{EXTENSION}")))
-        # Si se borro algun fichero intermedio, el conteo choca: se avanza hasta un hueco libre
-        while (carpeta / self._nombre(prefijo, consecutivo)).exists():
-            consecutivo += 1
-
-        nombre = self._nombre(prefijo, consecutivo)
+        identificador = uuid4().hex
+        nombre = f"{prefijo}-{identificador}{EXTENSION}"
         guardar_muestra(carpeta / nombre, muestra)
         return Path(nombre).stem
-
-    @staticmethod
-    def _nombre(prefijo: str, consecutivo: int) -> str:
-        return f"{prefijo}-{consecutivo:0{DIGITOS_CONSECUTIVO}d}{EXTENSION}"
 
     # --- 📖 Puerto de lectura ---------------------------------------------------
 
