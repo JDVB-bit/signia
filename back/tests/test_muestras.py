@@ -78,3 +78,62 @@ class TestLoteRechazado:
         respuesta = cliente.post(RUTA, json=cuerpo)
         assert respuesta.status_code == CONTRATO_INCUMPLIDO
         assert "schema de lote" in respuesta.json()["detail"]
+
+
+class TestSeguridad:
+    """Tests de las caracteristicas de seguridad añadidas (TECH-01)."""
+
+    def test_rate_limiter_en_app_state(self, app):
+        """Verifica que el rate limiter esta configurado en app.state."""
+        from slowapi import Limiter
+        # Verificar que el limiter existe en app.state
+        assert hasattr(app.state, "limiter")
+        assert isinstance(app.state.limiter, Limiter)
+
+    def test_payload_normal_sigue_funcionando(self, cliente, lote):
+        """Requests normales (bajo el limite) siguen funcionando."""
+        respuesta = cliente.post(RUTA, json=lote([factorias.muestra()]))
+        assert respuesta.status_code == CREADO
+
+
+class TestCORSProduccion:
+    """Tests de validacion CORS en produccion (requieren ENTORNO=production)."""
+
+    def test_cors_asterisco_rechazado_en_produccion(self):
+        """Configurar CORS con '*' en produccion debe fallar al arrancar."""
+        from app.config import Ajustes, ENTORNO_PRODUCCION, _validar_cors_produccion
+
+        with pytest.raises(ValueError, match="CORS inseguro"):
+            _validar_cors_produccion(("*",), ENTORNO_PRODUCCION)
+
+    def test_cors_vacio_rechazado_en_produccion(self):
+        """CORS vacio en produccion debe fallar al arrancar."""
+        from app.config import _validar_cors_produccion, ENTORNO_PRODUCCION
+
+        with pytest.raises(ValueError, match="obligatorio en produccion"):
+            _validar_cors_produccion((), ENTORNO_PRODUCCION)
+
+    def test_cors_formato_invalido_rechazado_en_produccion(self):
+        """Origenes CORS sin http/https deben fallar en produccion."""
+        from app.config import _validar_cors_produccion, ENTORNO_PRODUCCION
+
+        with pytest.raises(ValueError, match="Origen CORS invalido"):
+            _validar_cors_produccion(("localhost:5173",), ENTORNO_PRODUCCION)
+
+    def test_cors_valido_en_produccion_pasa(self):
+        """Origenes CORS validos en produccion pasan la validacion."""
+        from app.config import _validar_cors_produccion, ENTORNO_PRODUCCION
+
+        # No debe lanzar excepcion
+        _validar_cors_produccion(
+            ("https://signia-front.onrender.com", "https://midominio.com"),
+            ENTORNO_PRODUCCION,
+        )
+
+    def test_cors_desarrollo_permite_defaults(self):
+        """En desarrollo, CORS vacio usa defaults y '*' no se valida."""
+        from app.config import _validar_cors_produccion, ENTORNO_DESARROLLO
+
+        # No debe lanzar excepcion en desarrollo
+        _validar_cors_produccion((), ENTORNO_DESARROLLO)
+        _validar_cors_produccion(("*",), ENTORNO_DESARROLLO)
