@@ -14,10 +14,19 @@ from signia_modelo.infra.repo_ficheros import RepositorioMuestrasEnDisco
 
 from app.api.dependencias import repositorio
 from app.config import Ajustes, ENTORNO_DESARROLLO
+from app.limitador import limiter
 from app.main import crear_app
 
 #: Origen del front en desarrollo, para las pruebas de CORS.
 ORIGEN_DE_PRUEBA = "http://localhost:5173"
+
+
+@pytest.fixture(autouse=True)
+def reiniciar_rate_limiter():
+    """Evita que las solicitudes de un test consuman la cuota de otro."""
+    limiter.reset()
+    yield
+    limiter.reset()
 
 
 @pytest.fixture
