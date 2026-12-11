@@ -18,6 +18,7 @@ from slowapi.errors import RateLimitExceeded
 
 from .api import manejador_de_errores, muestras, salud, senas
 from .config import Ajustes, ajustes
+from .limite_cuerpo import LimiteCuerpoMiddleware
 from .limitador import limiter, responder_limite_excedido
 
 #: Metadatos de la documentacion automatica (`/docs`).
@@ -53,6 +54,9 @@ def crear_app(configuracion: Ajustes | None = None) -> FastAPI:
     _configurar_rate_limiting(app)
 
     # El front corre en otro puerto, asi que sin CORS el navegador bloquea el POST
+    # Se añade antes de CORS para que las respuestas 400/413 también lleven
+    # las cabeceras CORS correspondientes a los orígenes permitidos.
+    app.add_middleware(LimiteCuerpoMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(configuracion.origenes_cors),
