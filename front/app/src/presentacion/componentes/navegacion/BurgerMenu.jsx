@@ -13,18 +13,27 @@ export default function BurgerMenu({ enlaces = ENLACES_DE_NAVEGACION }) {
     const [abierto, setAbierto] = useState(false)
     const panelId = useId()
     const primerEnlaceRef = useRef(null)
+    const botonMenuRef = useRef(null)
+    const estabaAbiertoRef = useRef(false)
 
     const cerrar = useCallback(() => setAbierto(false), [])
     useCerrarConEscape(abierto, cerrar)
 
     // ♿ Foco al primer enlace: quien navega con teclado no tiene que buscar el panel
     useEffect(() => {
-        if (abierto) primerEnlaceRef.current?.focus()
+        if (abierto) {
+            primerEnlaceRef.current?.focus()
+            estabaAbiertoRef.current = true
+        } else if (estabaAbiertoRef.current) {
+            botonMenuRef.current?.focus()
+            estabaAbiertoRef.current = false
+        }
     }, [abierto])
 
     return (
         <div className="relative">
             <button
+                ref={botonMenuRef}
                 type="button"
                 onClick={() => setAbierto((previo) => !previo)}
                 aria-expanded={abierto}
@@ -61,6 +70,19 @@ export default function BurgerMenu({ enlaces = ENLACES_DE_NAVEGACION }) {
                     <nav
                         id={panelId}
                         aria-label="Menú principal"
+                        onKeyDown={(evento) => {
+                            if (evento.key !== 'Tab') return
+                            const enlaces = [...evento.currentTarget.querySelectorAll('a')]
+                            const primero = enlaces[0]
+                            const ultimo = enlaces[enlaces.length - 1]
+                            if (evento.shiftKey && document.activeElement === primero) {
+                                evento.preventDefault()
+                                ultimo?.focus()
+                            } else if (!evento.shiftKey && document.activeElement === ultimo) {
+                                evento.preventDefault()
+                                primero?.focus()
+                            }
+                        }}
                         className="absolute right-0 z-50 mt-2 w-48 overflow-hidden rounded-lg bg-surface shadow-lg"
                     >
                         <ul className="flex flex-col py-2">
