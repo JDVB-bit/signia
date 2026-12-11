@@ -1,0 +1,80 @@
+# 🚀 Configuracion de despliegue en Render
+#
+# Este archivo define dos servicios:
+# - signia-front: Sitio estatico (SPA React + Vite + nginx)
+# - signia-back:  Servicio web (FastAPI + Python 3.12 + disco persistente)
+#
+# Requisitos previos:
+# 1. Crear un disco persistente en Render (Settings > Disks) y asociarlo a signia-back
+# 2. Configurar las variables de entorno en cada servicio (ver .env.example)
+# 3. El backend necesita acceso al paquete local `signia-modelo` (se instala en editable)
+
+services:
+  # ──────────────────────────────────────────────
+  # Frontend: Static Site (React + Vite + nginx)
+  # ──────────────────────────────────────────────
+  - type: web
+    name: signia-front
+    runtime: static
+    buildCommand: |
+      cd front/app
+      corepack enable
+      pnpm install --frozen-lockfile
+      pnpm run build
+    staticPublishPath: front/app/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://signia-back.onrender.com
+    headers:
+      # Cache aggressivo para assets con hash
+      - path: /assets/*
+        name: Cache-Control
+        value: "public, max-age=31536000, immutable"
+      # Security headers
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(self), microphone=(), geolocation=()"
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://signia-back.onrender.com; frame-ancestors 'none';"
+      - path: /*
+        name: Strict-Transport-Security
+        value: "max-age=31536000; includeSubDomains"
+
+  # ──────────────────────────────────────────────
+  # Backend: Web Service (FastAPI + Python 3.12)
+  # ──────────────────────────────────────────────
+  - type: web
+    name: signia-back
+    runtime: docker
+    dockerfilePath: back/Dockerfile
+    envVars:
+      # Obligatorio en produccion: origenes CORS explicitos (sin *)
+      - key: SIGNIA_ORIGENES_CORS
+        value: https://signia-front.onrender.com
+      # Directorio persistente para el dataset (montado en disco de Render)
+      - key: DATOS_DIR
+        value: /data
+      # Entorno de produccion (activa validaciones estrictas de CORS)
+      - key: ENVIRONMENT
+        value: production
+      # Clave del LLM para etapa 2 (Fase 6b) - configurar en dashboard de Render
+      - key: LLM_API_KEY
+        sync: false
+    healthCheckPath: /salud
+    # Disco persistente para el dataset crudo
+    # Crear en Render Dashboard > Settings > Disks > Add Disk
+    # Name: signia-data, Mount Path: /data, Size: 1 GB (ajustar segun necesidad)
+    disk:
+      name: signia-data
+      mountPath: /data
+      sizeGB: 1
