@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from slowapi.errors import RateLimitExceeded
 
 from .api import manejador_de_errores, muestras, salud, senas
 from .config import Ajustes, ajustes
+from .limitador import limiter, responder_limite_excedido
 
 #: Metadatos de la documentacion automatica (`/docs`).
 TITULO = "SignIA API"
@@ -31,12 +33,24 @@ CABECERAS_PERMITIDAS = ("Content-Type",)
 ENRUTADORES = (salud.enrutador, muestras.enrutador, senas.enrutador)
 
 
+def _configurar_rate_limiting(app: FastAPI) -> None:
+    """Registra el limiter que consumen los decoradores de ruta."""
+    app.state.limiter = limiter
+
+
 def crear_app(configuracion: Ajustes | None = None) -> FastAPI:
     """Construye la aplicacion con esos ajustes (o los del entorno)."""
     configuracion = configuracion or ajustes()
     app = FastAPI(title=TITULO, description=DESCRIPCION, version=VERSION)
     # Las rutas los leen de aqui: dos apps con configuraciones distintas no se pisan
     app.state.ajustes = configuracion
+    app.add_exception_handler(
+        RateLimitExceeded,
+        responder_limite_excedido,
+    )
+
+    # Solo el endpoint POST /muestras lleva el decorador de límite.
+    _configurar_rate_limiting(app)
 
     # El front corre en otro puerto, asi que sin CORS el navegador bloquea el POST
     app.add_middleware(
@@ -49,6 +63,7 @@ def crear_app(configuracion: Ajustes | None = None) -> FastAPI:
     manejador_de_errores.registrar(app)
     for enrutador in ENRUTADORES:
         app.include_router(enrutador)
+
     return app
 
 

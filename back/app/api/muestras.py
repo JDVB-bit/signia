@@ -11,11 +11,12 @@ y por eso los dos caminos no pueden divergir.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Request, Response, status
 from signia_modelo.aplicacion.importacion_de_lote import importar_lote
 from signia_modelo.infra.json_lote import muestras_desde_lote
 
 from ..dominio.esquemas import LoteEntrante, RespuestaDeImportacion
+from ..limitador import limiter
 from .dependencias import RepositorioInyectado
 
 RUTA = "/muestras"
@@ -29,7 +30,14 @@ enrutador = APIRouter(tags=["muestras"])
     response_model=RespuestaDeImportacion,
     summary="Guarda un lote de muestras crudas en el dataset",
 )
-def recibir_lote(lote: LoteEntrante, repositorio: RepositorioInyectado):
+@limiter.limit("10/minute")
+def recibir_lote(
+    request: Request,
+    # SlowAPI escribe sus cabeceras de cuota sobre el Response de FastAPI.
+    response: Response,
+    lote: LoteEntrante,
+    repositorio: RepositorioInyectado,
+):
     """Valida el lote entero y lo guarda; si algo falla, no entra nada.
 
     `muestras_desde_lote` levanta `ErrorDeContrato` antes de tocar el disco,
