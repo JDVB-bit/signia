@@ -13,7 +13,7 @@ from signia_modelo.infra.json_lote import lote_desde_muestras
 from signia_modelo.infra.repo_ficheros import RepositorioMuestrasEnDisco
 
 from app.api.dependencias import repositorio
-from app.config import Ajustes
+from app.config import Ajustes, ENTORNO_DESARROLLO
 from app.main import crear_app
 
 #: Origen del front en desarrollo, para las pruebas de CORS.
@@ -35,7 +35,11 @@ def repo(raiz_de_datos):
 def app(raiz_de_datos, repo):
     """Aplicacion con el dataset apuntando al temporal."""
     aplicacion = crear_app(
-        Ajustes(datos_dir=str(raiz_de_datos), origenes_cors=(ORIGEN_DE_PRUEBA,))
+        Ajustes(
+            datos_dir=str(raiz_de_datos),
+            origenes_cors=(ORIGEN_DE_PRUEBA,),
+            entorno=ENTORNO_DESARROLLO,
+        )
     )
     aplicacion.dependency_overrides[repositorio] = lambda: repo
     return aplicacion
