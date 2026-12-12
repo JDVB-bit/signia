@@ -1,0 +1,19 @@
+# Docker builds use the repository root as the build context.
+.git/
+**/.git/
+**/node_modules/
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/*.egg-info/
+**/.staging/
+**/artifacts/
+**/data/
+**/artefactos/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store

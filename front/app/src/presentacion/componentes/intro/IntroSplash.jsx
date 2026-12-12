@@ -31,23 +31,6 @@ const VARIABLES_DE_DURACION = {
     '--intro-duracion-crossfade': `${DURACION_CROSSFADE_MS}ms`,
 }
 
-// Sin assets de manos todavia: emojis que cambian segun el % de la barra de carga
-const SENAS_POR_PROGRESO = [
-    { desde: 0, icono: '🖐️' },
-    { desde: 25, icono: '🤟' },
-    { desde: 75, icono: '🤙' },
-    { desde: 99, icono: '👌' },
-]
-
-/** Emoji que corresponde al progreso actual (el ultimo umbral superado). */
-function senaActual(progreso) {
-    let icono = SENAS_POR_PROGRESO[0].icono
-    for (const paso of SENAS_POR_PROGRESO) {
-        if (progreso >= paso.desde) icono = paso.icono
-    }
-    return icono
-}
-
 /** Fase de la animacion en la que se esta tras `transcurridoMs`, o null si ya termino. */
 function faseEn(transcurridoMs) {
     if (transcurridoMs < FIN_APARICION_MS) return FASES.APARICION
@@ -71,6 +54,10 @@ export default function IntroSplash({ onFinish }) {
     }, [onFinish])
 
     useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            onFinishRef.current?.()
+            return undefined
+        }
         const inicio = performance.now()
         let frame = 0
 
@@ -106,9 +93,6 @@ export default function IntroSplash({ onFinish }) {
             <div className={`intro-carga intro-carga--${fase}`}>
                 <div className="intro-barra">
                     <div className="intro-barra__relleno" style={{ width: `${progreso}%` }} />
-                    <span className="intro-mano" style={{ left: `${progreso}%` }}>
-                        {senaActual(progreso)}
-                    </span>
                 </div>
             </div>
         </div>

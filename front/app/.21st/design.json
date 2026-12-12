@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "project": {
+    "name": "signia",
+    "productType": "Accessible LSE-to-Spanish sign-language platform",
+    "stack": [
+      "react",
+      "tailwind-v4",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css"
+    ],
+    "components": [],
+    "assets": [
+      "src/assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light-and-dark",
+    "colors": {
+      "--color-brand": {
+        "value": "#293638",
+        "source": "src/index.css"
+      },
+      "--color-bg": {
+        "value": "#f5f2eb",
+        "source": "src/index.css"
+      },
+      "--color-surface": {
+        "value": "#fffdf8",
+        "source": "src/index.css"
+      },
+      "--color-secondary": {
+        "value": "#98502f",
+        "source": "src/index.css"
+      },
+      "--color-brand-inverso": {
+        "value": "#fffaf3",
+        "source": "src/index.css"
+      }
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "decision": "Señas en movimiento",
+      "direction": "Warm paper neutrals with a high-contrast copper accent and deep ink; illustrated SVG hand with visible landmark nodes and a subtle CSS perspective transform; operational pages keep the real camera and capture state as the primary work surface.",
+      "constraints": "Use truthful staged-product copy, preserve camera/MediaPipe/sample contracts, support light and dark themes, reduced motion, keyboard focus, and narrow screens. The hero adds no Three.js runtime; Three.js is used only by the separate local GLB validation page. Radial light marks the hand illustration; short gradients preserve text legibility over live video and photography; copper, skin-tone and teal values distinguish brand, anatomy and landmarks.",
+      "source": "Authorized SignIA redesign brief and inspected frontend"
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-11T04:07:02.018Z"
+}

@@ -1,95 +1,87 @@
-import senasPersona1 from '../../assets/senas-persona1.jpg'
-import senasPersona2 from '../../assets/senas-persona2.jpg'
-import senasPersona3 from '../../assets/senas-persona3.jpg'
+import { Link } from 'react-router-dom'
+
 import ImageBelt from '../componentes/contenido/ImageBelt'
 import InfoBubble from '../componentes/contenido/InfoBubble'
-import SectionCard from '../componentes/contenido/SectionCard'
-import Typewriter from '../componentes/contenido/Typewriter'
+import Mano3D from '../componentes/contenido/Mano3D'
 import PageLayout from '../componentes/layout/PageLayout'
-import TituloAnimado from '../componentes/layout/TituloAnimado'
+import { RUTAS } from '../rutas'
+import senasPersona1 from '../../assets/senas-persona1.webp'
+import senasPersona2 from '../../assets/senas-persona2.webp'
+import senasPersona3 from '../../assets/senas-persona3.webp'
 
-const TITULO = 'Traductor de lengua de señas con Inteligencia Artificial'
+const imagenes = [
+    { src: senasPersona1, alt: 'Persona comunicándose mediante lengua de señas' },
+    { src: senasPersona2, alt: 'Manos formando una seña' },
+    { src: senasPersona3, alt: 'Comunicación visual en lengua de señas' },
+]
 
-const TEXTO_ALTERNATIVO_IMAGEN = 'Persona haciendo una seña en LSE'
-const IMAGENES_CARRUSEL = [senasPersona1, senasPersona2, senasPersona3].map((src) => ({
-    src,
-    alt: TEXTO_ALTERNATIVO_IMAGEN,
-}))
+const pasos = [
+    { numero: '01', titulo: 'Las manos frente a cámara', texto: 'MediaPipe localiza las manos y sus puntos articulares en cada fotograma.' },
+    { numero: '02', titulo: 'Se reconocen las señas', texto: 'El modelo ONNX clasifica señas individuales y construye una secuencia de glosas.' },
+    { numero: '03', titulo: 'Glosas a español', texto: 'La conversión a una oración natural con un modelo de lenguaje está prevista para una fase futura.' },
+]
 
-/** Pagina de inicio: que es SignIA, su mision y sus herramientas. */
+/** Presentación del proyecto y del flujo real de reconocimiento. */
 export default function Inicio() {
     return (
         <PageLayout>
-            <TituloAnimado texto={TITULO} />
+            <section className="hero-grid py-5 md:py-12">
+                <div className="relative z-10">
+                    <p className="eyebrow mb-5">Comunicación que se encuentra</p>
+                    <h1 className="hero-title font-semibold text-brand">
+                        Las manos también <span className="text-secondary">cuentan historias.</span>
+                    </h1>
+                    <p className="hero-copy mt-6 text-brand/80">
+                        SignIA es una plataforma en desarrollo que explora cómo acercar la Lengua de Signos Española al español con visión por computador.
+                    </p>
+                    <div className="mt-8 flex flex-wrap items-center gap-3">
+                        <Link to={RUTAS.ENTRENAMIENTO} className="inline-flex min-h-12 items-center justify-center rounded-full bg-secondary px-6 py-3 font-semibold text-brand-inverso transition-transform hover:-translate-y-0.5">
+                            Contribuir al entrenamiento <span aria-hidden="true" className="ml-2">↗</span>
+                        </Link>
+                        <Link to={RUTAS.TRADUCCION} className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand/20 px-6 py-3 font-semibold text-brand transition-colors hover:bg-brand/5">
+                            Explorar traducción
+                        </Link>
+                    </div>
+                    <p className="mt-5 text-sm text-brand/80">El flujo completo de traducción todavía está en desarrollo.</p>
+                </div>
+                <div className="hero-visual">
+                    <Mano3D />
+                    <span className="pointer-events-none absolute bottom-5 left-6 z-10 rounded-full border border-brand/10 bg-surface px-3 py-2 text-xs font-semibold tracking-wide text-brand">SEÑAL · DETECCIÓN · COMUNICACIÓN</span>
+                </div>
+            </section>
 
-            {/* Fila 1: "¿Qué es?" siempre junto al carrusel de imagenes */}
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
-                <SectionCard title="¿Qué es?">
-                    <Typewriter
-                        className="mt-3 leading-relaxed"
-                        text="SignIA es una aplicación web que traduce la Lengua de Signos Española (LSE) a texto en tiempo real, usando la cámara del dispositivo. Está pensada para acercar la comunicación entre personas sordas o con discapacidad auditiva y personas oyentes que no conocen la lengua de señas, sin necesidad de un intérprete presente."
-                    />
-                    <InfoBubble label="Más sobre qué es SignIA">
-                        <p>
-                            Al usar SignIA, la persona simplemente se coloca frente a la cámara y hace las
-                            señas con normalidad; la aplicación las reconoce y muestra el texto
-                            correspondiente de forma inmediata, directamente en el navegador y sin instalar
-                            nada. Por ahora, SignIA reconoce frases cortas (de hasta 5 palabras) en LSE,
-                            como una primera versión pensada para crecer con el tiempo hacia un vocabulario
-                            más amplio.
-                        </p>
-                        <p className="text-sm opacity-80">
-                            Proyecto académico desarrollado por <strong>Edy Avila</strong>,{' '}
-                            <strong>Juan Vieda</strong> y <strong>Andersson Castro</strong>.
-                        </p>
+            <section className="content-section" aria-labelledby="flujo-titulo">
+                <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                    <div>
+                        <p className="eyebrow mb-3">De la seña a la palabra</p>
+                        <h2 id="flujo-titulo" className="text-3xl font-semibold tracking-tight text-brand sm:text-4xl">Un proceso en tres etapas</h2>
+                    </div>
+                    <p className="max-w-md text-brand/70">La experiencia crece por fases. Hoy, Entrenamiento permite recopilar muestras para desarrollar el reconocedor.</p>
+                </div>
+                <div className="steps-grid">
+                    {pasos.map((paso) => (
+                        <article key={paso.numero} className="step-item">
+                            <span className="step-number">{paso.numero}</span>
+                            <h3 className="mt-5 text-lg font-semibold text-brand">{paso.titulo}</h3>
+                            <p className="mt-2 leading-relaxed text-brand/70">{paso.texto}</p>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <section className="grid items-center gap-8 border-t border-brand/10 py-12 md:grid-cols-[.8fr_1.2fr] md:gap-12" aria-labelledby="comunidad-titulo">
+                <div>
+                    <p className="eyebrow mb-3">Una tecnología con propósito</p>
+                    <h2 id="comunidad-titulo" className="text-3xl font-semibold tracking-tight text-brand">La comunicación se construye en comunidad.</h2>
+                    <p className="mt-4 leading-relaxed text-brand/75">El reconocimiento de señas requiere ejemplos diversos y un desarrollo cuidadoso. SignIA reúne herramientas para explorar ese camino y aportar muestras de entrenamiento.</p>
+                    <InfoBubble label="Cómo funciona el proceso">
+                        <p>La cámara del navegador aporta los fotogramas. MediaPipe detecta los puntos de las manos y el modelo ONNX está pensado para reconocer señas individuales y producir una secuencia de glosas.</p>
+                        <p>Entrenamiento permite capturar y enviar muestras para desarrollar ese reconocedor. La conversión de glosas a una oración natural mediante un modelo de lenguaje está prevista para una fase futura.</p>
                     </InfoBubble>
-                </SectionCard>
-
-                <section className="mx-auto h-56 w-full max-w-md overflow-hidden rounded-lg sm:h-64">
-                    <ImageBelt images={IMAGENES_CARRUSEL} />
-                </section>
-            </div>
-
-            {/* Fila 2: Misión y Herramientas, distinto ancho pero misma altura */}
-            <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-                <SectionCard title="Misión" className="flex flex-col lg:col-span-7 lg:p-12">
-                    <Typewriter
-                        className="mt-3 leading-relaxed"
-                        text="Acercar la Lengua de Signos Española a cualquier persona, en cualquier momento, sin que la comunicación dependa de que ambas partes compartan el mismo idioma o sistema de señas. Buscamos que traducir LSE sea tan simple como abrir una página web."
-                    />
-                    <InfoBubble label="Más sobre nuestra misión">
-                        <p>
-                            Queremos que SignIA sea útil en situaciones cotidianas — la atención al
-                            público, un salón de clases, o simplemente una conversación entre amigos y
-                            familiares — sin costo ni curva de aprendizaje para quien la usa. Más allá de
-                            la traducción en sí, aspiramos a que este sea un primer paso hacia
-                            herramientas más accesibles para la comunidad sorda hispanohablante.
-                        </p>
-                    </InfoBubble>
-                </SectionCard>
-
-                <SectionCard title="Herramientas" className="flex flex-col lg:col-span-5">
-                    <Typewriter
-                        className="mt-3 leading-relaxed"
-                        text="SignIA ofrece un traductor en tiempo real que convierte señas en texto apenas se realizan frente a la cámara, sin registros, descargas ni configuración previa: se abre la página y se empieza a traducir."
-                    />
-                    <InfoBubble label="Ver todas las herramientas">
-                        <ul className="list-disc space-y-2 pl-5">
-                            <li>
-                                <strong>Traducción instantánea:</strong> el texto aparece en pantalla
-                                mientras se hacen las señas.
-                            </li>
-                            <li>
-                                <strong>Sin instalación:</strong> funciona directamente desde el
-                                navegador, en computador o celular.
-                            </li>
-                            <li>
-                                <strong>Frases de hasta 5 palabras</strong> en esta primera versión.
-                            </li>
-                        </ul>
-                    </InfoBubble>
-                </SectionCard>
-            </div>
+                    <Link to={RUTAS.ENTRENAMIENTO} className="quiet-link mt-5 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Ir a Entrenamiento <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-2 h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></Link>
+                </div>
+                <div className="h-64 overflow-hidden rounded-2xl sm:h-80"><ImageBelt images={imagenes} /></div>
+            </section>
         </PageLayout>
     )
 }

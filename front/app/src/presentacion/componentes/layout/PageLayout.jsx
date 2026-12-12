@@ -9,7 +9,7 @@ export default function PageLayout({ children }) {
     return (
         <div className="min-h-screen bg-bg text-slate-900 transition-colors dark:text-slate-100">
             <Header />
-            <main className="mx-auto max-w-[110rem] space-y-14 px-6 py-14 sm:px-10 lg:px-16">{children}</main>
+            <main className="mx-auto max-w-[90rem] space-y-4 px-5 py-7 sm:px-8 sm:py-10 lg:px-12">{children}</main>
         </div>
     )
 }

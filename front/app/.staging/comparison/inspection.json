@@ -1,0 +1,1001 @@
+{
+  "blender_version": "5.3.1",
+  "renderer": "Cycles",
+  "samples": 48,
+  "resolution": [
+    1000,
+    1000
+  ],
+  "models": [
+    {
+      "label": "innerscene",
+      "source": "front/app/.staging/models/innerscene.glb",
+      "blender_import_note": null,
+      "bytes": 506696,
+      "dimensions_blender_units": [
+        0.26067817211151123,
+        0.2597780227661133,
+        0.1831650584936142
+      ],
+      "bounds_min": [
+        -0.08352485299110413,
+        -0.01990129053592682,
+        -0.055523548275232315
+      ],
+      "bounds_max": [
+        0.1771533191204071,
+        0.23987671732902527,
+        0.12764151394367218
+      ],
+      "mesh_objects": [
+        {
+          "object": "Avery | anatomical body",
+          "vertices": 8120,
+          "polygons": 12728,
+          "triangles": 12728,
+          "materials": [
+            "skin"
+          ],
+          "vertex_groups": 16,
+          "weighted_vertices": 8120,
+          "armature_modifiers": [
+            {
+              "name": "Armature",
+              "target": "Avery | anatomical body.rig",
+              "use_vertex_groups": true
+            }
+          ],
+          "normals_count": 38184,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        }
+      ],
+      "armatures": [
+        {
+          "object": "Avery | anatomical body.rig",
+          "bones": [
+            {
+              "name": "hand_r",
+              "parent": null,
+              "deform": true
+            },
+            {
+              "name": "index_01_r",
+              "parent": "hand_r",
+              "deform": true
+            },
+            {
+              "name": "index_02_r",
+              "parent": "index_01_r",
+              "deform": true
+            },
+            {
+              "name": "index_03_r",
+              "parent": "index_02_r",
+              "deform": true
+            },
+            {
+              "name": "middle_01_r",
+              "parent": "hand_r",
+              "deform": true
+            },
+            {
+              "name": "middle_02_r",
+              "parent": "middle_01_r",
+              "deform": true
+            },
+            {
+              "name": "middle_03_r",
+              "parent": "middle_02_r",
+              "deform": true
+            },
+            {
+              "name": "pinky_01_r",
+              "parent": "hand_r",
+              "deform": true
+            },
+            {
+              "name": "pinky_02_r",
+              "parent": "pinky_01_r",
+              "deform": true
+            },
+            {
+              "name": "pinky_03_r",
+              "parent": "pinky_02_r",
+              "deform": true
+            },
+            {
+              "name": "ring_01_r",
+              "parent": "hand_r",
+              "deform": true
+            },
+            {
+              "name": "ring_02_r",
+              "parent": "ring_01_r",
+              "deform": true
+            },
+            {
+              "name": "ring_03_r",
+              "parent": "ring_02_r",
+              "deform": true
+            },
+            {
+              "name": "thumb_01_r",
+              "parent": "hand_r",
+              "deform": true
+            },
+            {
+              "name": "thumb_02_r",
+              "parent": "thumb_01_r",
+              "deform": true
+            },
+            {
+              "name": "thumb_03_r",
+              "parent": "thumb_02_r",
+              "deform": true
+            }
+          ]
+        }
+      ],
+      "materials": {
+        "skin": {
+          "diffuse_color": [
+            0.5199999809265137,
+            0.30000001192092896,
+            0.1899999976158142,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "blend_method": "DITHERED",
+          "nodes": [
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "name": "Principled BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "name": "Material Output"
+            }
+          ],
+          "textures": []
+        }
+      },
+      "images": [],
+      "actions": [],
+      "rig_deformation_test": {
+        "tested": true,
+        "bone": "index_01_r",
+        "rotation_degrees": 25,
+        "max_vertex_displacement": 0.03268101660041526,
+        "moved_vertices": 1836,
+        "deformed": true
+      },
+      "imported_object_types": {
+        "ARMATURE": 1,
+        "MESH": 1
+      },
+      "orientation_axes": {
+        "longest_up_axis": 1,
+        "thinnest_palm_normal_axis": 0,
+        "side_view_axis": 2
+      },
+      "status": "imported_and_rendered"
+    },
+    {
+      "label": "mint",
+      "source": "front/app/.staging/models/mint-hand.glb",
+      "blender_import_note": null,
+      "bytes": 1311460,
+      "dimensions_blender_units": [
+        0.9302754998207092,
+        0.86406409740448,
+        1.889695644378662
+      ],
+      "bounds_min": [
+        -0.4671386480331421,
+        -0.43176883459091187,
+        -0.9436857104301453
+      ],
+      "bounds_max": [
+        0.46313685178756714,
+        0.4322952628135681,
+        0.9460099339485168
+      ],
+      "mesh_objects": [
+        {
+          "object": "Mesh",
+          "vertices": 11684,
+          "polygons": 19990,
+          "triangles": 19990,
+          "materials": [
+            "Material_0"
+          ],
+          "vertex_groups": 0,
+          "weighted_vertices": 0,
+          "armature_modifiers": [],
+          "normals_count": 59970,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        }
+      ],
+      "armatures": [],
+      "materials": {
+        "Material_0": {
+          "diffuse_color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "blend_method": "DITHERED",
+          "nodes": [
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "name": "Principled BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "name": "Material Output"
+            },
+            {
+              "type": "ShaderNodeTexImage",
+              "name": "Image Texture"
+            },
+            {
+              "type": "ShaderNodeSeparateColor",
+              "name": "Separate Color"
+            },
+            {
+              "type": "ShaderNodeTexImage",
+              "name": "Image Texture.001"
+            },
+            {
+              "type": "ShaderNodeNormalMap",
+              "name": "Normal Map"
+            },
+            {
+              "type": "ShaderNodeTexImage",
+              "name": "Image Texture.002"
+            }
+          ],
+          "textures": [
+            {
+              "name": "diffuse",
+              "size": [
+                2048,
+                2048
+              ],
+              "packed": true,
+              "source": "FILE",
+              "filepath": ""
+            },
+            {
+              "name": "orm",
+              "size": [
+                2048,
+                2048
+              ],
+              "packed": true,
+              "source": "FILE",
+              "filepath": ""
+            },
+            {
+              "name": "normal",
+              "size": [
+                2048,
+                2048
+              ],
+              "packed": true,
+              "source": "FILE",
+              "filepath": ""
+            }
+          ]
+        }
+      },
+      "images": [
+        {
+          "name": "diffuse",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "source": "FILE",
+          "filepath": ""
+        },
+        {
+          "name": "orm",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "source": "FILE",
+          "filepath": ""
+        },
+        {
+          "name": "normal",
+          "size": [
+            2048,
+            2048
+          ],
+          "packed": true,
+          "source": "FILE",
+          "filepath": ""
+        }
+      ],
+      "actions": [],
+      "rig_deformation_test": {
+        "tested": false,
+        "reason": "No armature imported"
+      },
+      "imported_object_types": {
+        "MESH": 1
+      },
+      "orientation_axes": {
+        "longest_up_axis": 2,
+        "thinnest_palm_normal_axis": 1,
+        "side_view_axis": 0
+      },
+      "status": "imported_and_rendered"
+    },
+    {
+      "label": "willit",
+      "source": "front/app/.staging/models/willit-hand.glb",
+      "blender_import_note": "Original Blender import throws AttributeError because 1 weights channels target hand_skin without morph targets. Temporary inspection copy removes only those invalid channels; geometry, materials, skin weights and joint animation channels remain unchanged.",
+      "bytes": 9039184,
+      "dimensions_blender_units": [
+        0.1353728026151657,
+        0.046400196850299835,
+        0.2215924859046936
+      ],
+      "bounds_min": [
+        -0.08172909915447235,
+        -0.016403110697865486,
+        -2.4763993522469718e-08
+      ],
+      "bounds_max": [
+        0.05364369973540306,
+        0.0299970880150795,
+        0.22159245610237122
+      ],
+      "mesh_objects": [
+        {
+          "object": "hand_skin",
+          "vertices": 90148,
+          "polygons": 169718,
+          "triangles": 169718,
+          "materials": [
+            "Skin | fine pores, warm undertone"
+          ],
+          "vertex_groups": 37,
+          "weighted_vertices": 90148,
+          "armature_modifiers": [
+            {
+              "name": "Armature",
+              "target": "hand_rig",
+              "use_vertex_groups": true
+            }
+          ],
+          "normals_count": 509154,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        },
+        {
+          "object": "nail_index_r",
+          "vertices": 1784,
+          "polygons": 3072,
+          "triangles": 3072,
+          "materials": [
+            "Nail plate | translucent rosy keratin",
+            "Nails | ivory free edge",
+            "Nails | subtle lunula"
+          ],
+          "vertex_groups": 37,
+          "weighted_vertices": 1784,
+          "armature_modifiers": [
+            {
+              "name": "Armature",
+              "target": "hand_rig",
+              "use_vertex_groups": true
+            }
+          ],
+          "normals_count": 9216,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        },
+        {
+          "object": "nail_little_r",
+          "vertices": 1789,
+          "polygons": 3072,
+          "triangles": 3072,
+          "materials": [
+            "Nail plate | translucent rosy keratin",
+            "Nails | ivory free edge",
+            "Nails | subtle lunula"
+          ],
+          "vertex_groups": 37,
+          "weighted_vertices": 1789,
+          "armature_modifiers": [
+            {
+              "name": "Armature",
+              "target": "hand_rig",
+              "use_vertex_groups": true
+            }
+          ],
+          "normals_count": 9216,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        },
+        {
+          "object": "nail_middle_r",
+          "vertices": 1787,
+          "polygons": 3072,
+          "triangles": 3072,
+          "materials": [
+            "Nail plate | translucent rosy keratin",
+            "Nails | ivory free edge",
+            "Nails | subtle lunula"
+          ],
+          "vertex_groups": 37,
+          "weighted_vertices": 1787,
+          "armature_modifiers": [
+            {
+              "name": "Armature",
+              "target": "hand_rig",
+              "use_vertex_groups": true
+            }
+          ],
+          "normals_count": 9216,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        },
+        {
+          "object": "nail_ring_r",
+          "vertices": 1790,
+          "polygons": 3072,
+          "triangles": 3072,
+          "materials": [
+            "Nail plate | translucent rosy keratin",
+            "Nails | ivory free edge",
+            "Nails | subtle lunula"
+          ],
+          "vertex_groups": 37,
+          "weighted_vertices": 1790,
+          "armature_modifiers": [
+            {
+              "name": "Armature",
+              "target": "hand_rig",
+              "use_vertex_groups": true
+            }
+          ],
+          "normals_count": 9216,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        },
+        {
+          "object": "nail_thumb_r",
+          "vertices": 1786,
+          "polygons": 3072,
+          "triangles": 3072,
+          "materials": [
+            "Nail plate | translucent rosy keratin",
+            "Nails | ivory free edge",
+            "Nails | subtle lunula"
+          ],
+          "vertex_groups": 37,
+          "weighted_vertices": 1786,
+          "armature_modifiers": [
+            {
+              "name": "Armature",
+              "target": "hand_rig",
+              "use_vertex_groups": true
+            }
+          ],
+          "normals_count": 9216,
+          "uv_layers": [
+            "UVMap"
+          ],
+          "shape_keys": []
+        }
+      ],
+      "armatures": [
+        {
+          "object": "hand_rig",
+          "bones": [
+            {
+              "name": "hand_root",
+              "parent": null,
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightForeArm",
+              "parent": "hand_root",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHand",
+              "parent": "mixamorig:RightForeArm",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandIndexMetacarpal",
+              "parent": "mixamorig:RightHand",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandIndex1",
+              "parent": "mixamorig:RightHandIndexMetacarpal",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandIndex2",
+              "parent": "mixamorig:RightHandIndex1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandIndex3",
+              "parent": "mixamorig:RightHandIndex2",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandIndexTip",
+              "parent": "mixamorig:RightHandIndex3",
+              "deform": true
+            },
+            {
+              "name": "DEF_Index_DIP_volume",
+              "parent": "mixamorig:RightHandIndex2",
+              "deform": true
+            },
+            {
+              "name": "DEF_Index_PIP_volume",
+              "parent": "mixamorig:RightHandIndex1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandMiddleMetacarpal",
+              "parent": "mixamorig:RightHand",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandMiddle1",
+              "parent": "mixamorig:RightHandMiddleMetacarpal",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandMiddle2",
+              "parent": "mixamorig:RightHandMiddle1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandMiddle3",
+              "parent": "mixamorig:RightHandMiddle2",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandMiddleTip",
+              "parent": "mixamorig:RightHandMiddle3",
+              "deform": true
+            },
+            {
+              "name": "DEF_Middle_DIP_volume",
+              "parent": "mixamorig:RightHandMiddle2",
+              "deform": true
+            },
+            {
+              "name": "DEF_Middle_PIP_volume",
+              "parent": "mixamorig:RightHandMiddle1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandRingMetacarpal",
+              "parent": "mixamorig:RightHand",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandRing1",
+              "parent": "mixamorig:RightHandRingMetacarpal",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandRing2",
+              "parent": "mixamorig:RightHandRing1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandRing3",
+              "parent": "mixamorig:RightHandRing2",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandRingTip",
+              "parent": "mixamorig:RightHandRing3",
+              "deform": true
+            },
+            {
+              "name": "DEF_Ring_DIP_volume",
+              "parent": "mixamorig:RightHandRing2",
+              "deform": true
+            },
+            {
+              "name": "DEF_Ring_PIP_volume",
+              "parent": "mixamorig:RightHandRing1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandPinkyMetacarpal",
+              "parent": "mixamorig:RightHand",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandPinky1",
+              "parent": "mixamorig:RightHandPinkyMetacarpal",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandPinky2",
+              "parent": "mixamorig:RightHandPinky1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandPinky3",
+              "parent": "mixamorig:RightHandPinky2",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandPinkyTip",
+              "parent": "mixamorig:RightHandPinky3",
+              "deform": true
+            },
+            {
+              "name": "DEF_Pinky_DIP_volume",
+              "parent": "mixamorig:RightHandPinky2",
+              "deform": true
+            },
+            {
+              "name": "DEF_Pinky_PIP_volume",
+              "parent": "mixamorig:RightHandPinky1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandThumb1",
+              "parent": "mixamorig:RightHand",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandThumb2",
+              "parent": "mixamorig:RightHandThumb1",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandThumb3",
+              "parent": "mixamorig:RightHandThumb2",
+              "deform": true
+            },
+            {
+              "name": "mixamorig:RightHandThumbTip",
+              "parent": "mixamorig:RightHandThumb3",
+              "deform": true
+            },
+            {
+              "name": "DEF_Thumb_IP_volume",
+              "parent": "mixamorig:RightHandThumb2",
+              "deform": true
+            },
+            {
+              "name": "DEF_Thumb_MCP_volume",
+              "parent": "mixamorig:RightHandThumb1",
+              "deform": true
+            }
+          ]
+        }
+      ],
+      "materials": {
+        "Skin | fine pores, warm undertone": {
+          "diffuse_color": [
+            0.800000011920929,
+            0.800000011920929,
+            0.800000011920929,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "blend_method": "DITHERED",
+          "nodes": [
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "name": "Principled BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "name": "Material Output"
+            },
+            {
+              "type": "ShaderNodeMix",
+              "name": "Mix"
+            },
+            {
+              "type": "ShaderNodeAttribute",
+              "name": "Attribute"
+            },
+            {
+              "type": "ShaderNodeTexImage",
+              "name": "Image Texture"
+            },
+            {
+              "type": "ShaderNodeNormalMap",
+              "name": "Normal Map"
+            },
+            {
+              "type": "ShaderNodeTexImage",
+              "name": "Image Texture.001"
+            }
+          ],
+          "textures": [
+            {
+              "name": "hand_skin",
+              "size": [
+                512,
+                512
+              ],
+              "packed": true,
+              "source": "FILE",
+              "filepath": ""
+            },
+            {
+              "name": "hand_skin",
+              "size": [
+                512,
+                512
+              ],
+              "packed": true,
+              "source": "FILE",
+              "filepath": ""
+            }
+          ]
+        },
+        "Nail plate | translucent rosy keratin": {
+          "diffuse_color": [
+            0.6200000047683716,
+            0.38999998569488525,
+            0.3199999928474426,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "blend_method": "DITHERED",
+          "nodes": [
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "name": "Principled BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "name": "Material Output"
+            }
+          ],
+          "textures": []
+        },
+        "Nails | ivory free edge": {
+          "diffuse_color": [
+            0.800000011920929,
+            0.6800000071525574,
+            0.5600000023841858,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "blend_method": "DITHERED",
+          "nodes": [
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "name": "Principled BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "name": "Material Output"
+            }
+          ],
+          "textures": []
+        },
+        "Nails | subtle lunula": {
+          "diffuse_color": [
+            0.6700000166893005,
+            0.44999998807907104,
+            0.3799999952316284,
+            1.0
+          ],
+          "metallic": 0.0,
+          "roughness": 0.4000000059604645,
+          "blend_method": "DITHERED",
+          "nodes": [
+            {
+              "type": "ShaderNodeBsdfPrincipled",
+              "name": "Principled BSDF"
+            },
+            {
+              "type": "ShaderNodeOutputMaterial",
+              "name": "Material Output"
+            }
+          ],
+          "textures": []
+        }
+      },
+      "images": [
+        {
+          "name": "hand_skin",
+          "size": [
+            512,
+            512
+          ],
+          "packed": true,
+          "source": "FILE",
+          "filepath": ""
+        }
+      ],
+      "actions": [
+        {
+          "name": "hand_articulation",
+          "frame_range": [
+            0.8000000715255737,
+            144.8000030517578
+          ],
+          "channels": 370,
+          "animated_paths": [
+            "pose.bones[\"DEF_Index_DIP_volume\"].location",
+            "pose.bones[\"DEF_Index_DIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Index_DIP_volume\"].scale",
+            "pose.bones[\"DEF_Index_PIP_volume\"].location",
+            "pose.bones[\"DEF_Index_PIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Index_PIP_volume\"].scale",
+            "pose.bones[\"DEF_Middle_DIP_volume\"].location",
+            "pose.bones[\"DEF_Middle_DIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Middle_DIP_volume\"].scale",
+            "pose.bones[\"DEF_Middle_PIP_volume\"].location",
+            "pose.bones[\"DEF_Middle_PIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Middle_PIP_volume\"].scale",
+            "pose.bones[\"DEF_Pinky_DIP_volume\"].location",
+            "pose.bones[\"DEF_Pinky_DIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Pinky_DIP_volume\"].scale",
+            "pose.bones[\"DEF_Pinky_PIP_volume\"].location",
+            "pose.bones[\"DEF_Pinky_PIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Pinky_PIP_volume\"].scale",
+            "pose.bones[\"DEF_Ring_DIP_volume\"].location",
+            "pose.bones[\"DEF_Ring_DIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Ring_DIP_volume\"].scale",
+            "pose.bones[\"DEF_Ring_PIP_volume\"].location",
+            "pose.bones[\"DEF_Ring_PIP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Ring_PIP_volume\"].scale",
+            "pose.bones[\"DEF_Thumb_IP_volume\"].location",
+            "pose.bones[\"DEF_Thumb_IP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Thumb_IP_volume\"].scale",
+            "pose.bones[\"DEF_Thumb_MCP_volume\"].location",
+            "pose.bones[\"DEF_Thumb_MCP_volume\"].rotation_quaternion",
+            "pose.bones[\"DEF_Thumb_MCP_volume\"].scale",
+            "pose.bones[\"hand_root\"].location",
+            "pose.bones[\"hand_root\"].rotation_quaternion",
+            "pose.bones[\"hand_root\"].scale",
+            "pose.bones[\"mixamorig:RightForeArm\"].location",
+            "pose.bones[\"mixamorig:RightForeArm\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightForeArm\"].scale",
+            "pose.bones[\"mixamorig:RightHand\"].location",
+            "pose.bones[\"mixamorig:RightHand\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHand\"].scale",
+            "pose.bones[\"mixamorig:RightHandIndex1\"].location",
+            "pose.bones[\"mixamorig:RightHandIndex1\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandIndex1\"].scale",
+            "pose.bones[\"mixamorig:RightHandIndex2\"].location",
+            "pose.bones[\"mixamorig:RightHandIndex2\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandIndex2\"].scale",
+            "pose.bones[\"mixamorig:RightHandIndex3\"].location",
+            "pose.bones[\"mixamorig:RightHandIndex3\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandIndex3\"].scale",
+            "pose.bones[\"mixamorig:RightHandIndexMetacarpal\"].location",
+            "pose.bones[\"mixamorig:RightHandIndexMetacarpal\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandIndexMetacarpal\"].scale",
+            "pose.bones[\"mixamorig:RightHandIndexTip\"].location",
+            "pose.bones[\"mixamorig:RightHandIndexTip\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandIndexTip\"].scale",
+            "pose.bones[\"mixamorig:RightHandMiddle1\"].location",
+            "pose.bones[\"mixamorig:RightHandMiddle1\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandMiddle1\"].scale",
+            "pose.bones[\"mixamorig:RightHandMiddle2\"].location",
+            "pose.bones[\"mixamorig:RightHandMiddle2\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandMiddle2\"].scale",
+            "pose.bones[\"mixamorig:RightHandMiddle3\"].location",
+            "pose.bones[\"mixamorig:RightHandMiddle3\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandMiddle3\"].scale",
+            "pose.bones[\"mixamorig:RightHandMiddleMetacarpal\"].location",
+            "pose.bones[\"mixamorig:RightHandMiddleMetacarpal\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandMiddleMetacarpal\"].scale",
+            "pose.bones[\"mixamorig:RightHandMiddleTip\"].location",
+            "pose.bones[\"mixamorig:RightHandMiddleTip\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandMiddleTip\"].scale",
+            "pose.bones[\"mixamorig:RightHandPinky1\"].location",
+            "pose.bones[\"mixamorig:RightHandPinky1\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandPinky1\"].scale",
+            "pose.bones[\"mixamorig:RightHandPinky2\"].location",
+            "pose.bones[\"mixamorig:RightHandPinky2\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandPinky2\"].scale",
+            "pose.bones[\"mixamorig:RightHandPinky3\"].location",
+            "pose.bones[\"mixamorig:RightHandPinky3\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandPinky3\"].scale",
+            "pose.bones[\"mixamorig:RightHandPinkyMetacarpal\"].location",
+            "pose.bones[\"mixamorig:RightHandPinkyMetacarpal\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandPinkyMetacarpal\"].scale",
+            "pose.bones[\"mixamorig:RightHandPinkyTip\"].location",
+            "pose.bones[\"mixamorig:RightHandPinkyTip\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandPinkyTip\"].scale",
+            "pose.bones[\"mixamorig:RightHandRing1\"].location",
+            "pose.bones[\"mixamorig:RightHandRing1\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandRing1\"].scale",
+            "pose.bones[\"mixamorig:RightHandRing2\"].location",
+            "pose.bones[\"mixamorig:RightHandRing2\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandRing2\"].scale",
+            "pose.bones[\"mixamorig:RightHandRing3\"].location",
+            "pose.bones[\"mixamorig:RightHandRing3\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandRing3\"].scale",
+            "pose.bones[\"mixamorig:RightHandRingMetacarpal\"].location",
+            "pose.bones[\"mixamorig:RightHandRingMetacarpal\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandRingMetacarpal\"].scale",
+            "pose.bones[\"mixamorig:RightHandRingTip\"].location",
+            "pose.bones[\"mixamorig:RightHandRingTip\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandRingTip\"].scale",
+            "pose.bones[\"mixamorig:RightHandThumb1\"].location",
+            "pose.bones[\"mixamorig:RightHandThumb1\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandThumb1\"].scale",
+            "pose.bones[\"mixamorig:RightHandThumb2\"].location",
+            "pose.bones[\"mixamorig:RightHandThumb2\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandThumb2\"].scale",
+            "pose.bones[\"mixamorig:RightHandThumb3\"].location",
+            "pose.bones[\"mixamorig:RightHandThumb3\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandThumb3\"].scale",
+            "pose.bones[\"mixamorig:RightHandThumbTip\"].location",
+            "pose.bones[\"mixamorig:RightHandThumbTip\"].rotation_quaternion",
+            "pose.bones[\"mixamorig:RightHandThumbTip\"].scale"
+          ],
+          "slots": [
+            "OBhand_rig"
+          ]
+        }
+      ],
+      "rig_deformation_test": {
+        "tested": true,
+        "bone": "mixamorig:RightHandIndex1",
+        "rotation_degrees": 25,
+        "max_vertex_displacement": 0.0396278422785224,
+        "moved_vertices": 16054,
+        "deformed": true
+      },
+      "imported_object_types": {
+        "ARMATURE": 1,
+        "EMPTY": 1,
+        "MESH": 6
+      },
+      "orientation_axes": {
+        "longest_up_axis": 2,
+        "thinnest_palm_normal_axis": 1,
+        "side_view_axis": 0
+      },
+      "status": "imported_and_rendered"
+    }
+  ]
+}

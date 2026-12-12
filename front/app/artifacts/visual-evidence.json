@@ -1,0 +1,536 @@
+{
+    "schemaVersion":  "uizze.visual-evidence.v1",
+    "scope":  "SignIA visual redesign: Inicio, Entrenamiento, TraducciÃ³n, themes, keyboard access and reduced motion",
+    "platform":  "web",
+    "comparison":  "existing-system",
+    "comparisonNote":  "The inspected frontend, design tokens and product constraints informed the redesign. No approved target image, image-generation tool or applicable 21st reference was available; this is not a 1:1 image match.",
+    "sources":  [
+                    {
+                        "path":  "../.21st/design.json",
+                        "sha256":  "45496de3ba363b5bc56fcc0679092bc6f22d6209ec8537600f10bc37e9b69c5d"
+                    },
+                    {
+                        "path":  "../.21st/DESIGN.md",
+                        "sha256":  "fb44dc651957428d873c987de9b9ee351cd60b3372551617e3b0aad62bd0a76c"
+                    },
+                    {
+                        "path":  "../src/index.css",
+                        "sha256":  "02b5e755aa89cd45dddeb5cc4c867ba0364987d0339373485260145e7e03651e"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/camara/AvisoEstadoCamara.jsx",
+                        "sha256":  "2aa0df41a2afe0c255af2c52a853f2cb84ffd9131365e7dc89b852d00ab1eeb8"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/captura/IndicadorDeManos.jsx",
+                        "sha256":  "5393a30c151990d84e9aae67a8ab6dd55ac3da497c450f16419dfc2f35bd78df"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/comunes/Button.jsx",
+                        "sha256":  "939a3ab8724d032e75b113f8e114ac39029505f9227c94ab63434a46e596660f"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/contenido/CarouselImage.jsx",
+                        "sha256":  "00183dffe6616969b611b24392e048c124860e748ead85213cf373d833af7cca"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/contenido/ImageBelt.jsx",
+                        "sha256":  "d03af473174ffa169e48f5b922d86826d2c12a11d4987aec9a7e6ac3dabfab7d"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/contenido/InfoBubble.jsx",
+                        "sha256":  "d36db2e419dafa8df26778120cba1638fdaf685b9a2af78deec598ed1a0300ee"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/contenido/Mano3D.jsx",
+                        "sha256":  "3d934963fa0ad535dd2fc9da4d0e4eea2117813882d59e08b87d0c302204316b"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/intro/IntroSplash.jsx",
+                        "sha256":  "ba22602758e3f67c04f33182158d2010920d165e8c0586678f73392ab8a778eb"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/layout/Header.jsx",
+                        "sha256":  "1c30f3c58a46cdd6932397a23089dd6199c2a1642d857e7f79bd89ca15fca13a"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/layout/PageLayout.jsx",
+                        "sha256":  "90fa55679638791e569f3f06c72b689817d540de92d7fcab736fd9b8d5711362"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/layout/TituloPagina.jsx",
+                        "sha256":  "834552fafb7e7749d8e3173a4dac95c4b484de813e021ea916fc57f7b025585b"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/navegacion/BurgerMenu.jsx",
+                        "sha256":  "02e438336cdfc11d3fe3b100c449f592afbaa96e69bc5084b8c70cb36df4d98d"
+                    },
+                    {
+                        "path":  "../src/presentacion/componentes/tema/ThemeToggle.jsx",
+                        "sha256":  "a6484f354c05db35fa8a7a908b5b60ab1dc170f1ebb6331f5acf8d57799c3628"
+                    },
+                    {
+                        "path":  "../src/presentacion/paginas/Entrenamiento.jsx",
+                        "sha256":  "7aa676f9c6ef5d7591368b1fe3f16b49fea4f617e9ff65a94ef9b2eb54d3fbfd"
+                    },
+                    {
+                        "path":  "../src/presentacion/paginas/Inicio.jsx",
+                        "sha256":  "7a0cd3b821264b336edd3a9412acdaae15fbbf7ad996bb3c1f348f8007ed7020"
+                    },
+                    {
+                        "path":  "../src/presentacion/paginas/Traduccion.jsx",
+                        "sha256":  "e62fb9879a68d636f710267dd499529f4ec12cad83d42a13609938ef5ed2efba"
+                    },
+                    {
+                        "path":  "../src/assets/senas-persona1.webp",
+                        "sha256":  "e21f5f17d6b9497a5353ada90769ba2eddfa1e476b04d733bf9420cc362c524a"
+                    },
+                    {
+                        "path":  "../src/assets/senas-persona2.webp",
+                        "sha256":  "d61264be2915e39d3e2c2ce548bc69262a1485a7917035a8cc3139412a40254e"
+                    },
+                    {
+                        "path":  "../src/assets/senas-persona3.webp",
+                        "sha256":  "4f16fe31b104119c0e124a3806f44b99e822871288494480c8436156f118ca5e"
+                    }
+                ],
+    "requiredChecks":  [
+                           {
+                               "id":  "responsive-home-1440",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-home-768",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-home-390",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-training-1440",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-training-768",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-training-390",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-translation-1440",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-translation-768",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "responsive-translation-390",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "theme-dark",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "keyboard-focus",
+                               "kind":  "interaction"
+                           },
+                           {
+                               "id":  "dialog-focus-escape",
+                               "kind":  "interaction"
+                           },
+                           {
+                               "id":  "menu-escape",
+                               "kind":  "interaction"
+                           },
+                           {
+                               "id":  "carousel-pause-resume",
+                               "kind":  "interaction"
+                           },
+                           {
+                               "id":  "reduced-motion",
+                               "kind":  "visual"
+                           },
+                           {
+                               "id":  "camera-mediapipe",
+                               "kind":  "interaction"
+                           },
+                           {
+                               "id":  "sample-capture-and-post",
+                               "kind":  "interaction"
+                           }
+                       ],
+    "checks":  [
+                   {
+                       "id":  "responsive-home-1440",
+                       "status":  "pass",
+                       "state":  "Inicio, tema claro, desktop",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  1440,
+                                           "height":  1000
+                                       },
+                       "observed":  "No horizontal overflow; composition, heading and primary actions visible.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-inicio-1440.png",
+                                             "kind":  "image",
+                                             "sha256":  "aa09e33574d3bd62d5e16575e43a238f62ffda243a5545abcffa7c15fb0b27db"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-home-768",
+                       "status":  "pass",
+                       "state":  "Inicio, tema claro, tablet",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  768,
+                                           "height":  1024
+                                       },
+                       "observed":  "No horizontal overflow; hero remains two-column and explanatory stages reflow cleanly.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-inicio-768.png",
+                                             "kind":  "image",
+                                             "sha256":  "04509b272e59d051c0a98da8e1588c4a1d56f3a8fea87309b93c0ae17ebd4329"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-home-390",
+                       "status":  "pass",
+                       "state":  "Inicio, tema claro, mÃ³vil",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "No horizontal overflow; sections stack and the hand illustration remains visible.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-inicio-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "c033ca3bd031b540aa115fa2240de7f1a1ddd8d987435c69fcbdc9383ab9727f"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-training-1440",
+                       "status":  "pass",
+                       "state":  "Entrenamiento, tema claro, desktop",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  1440,
+                                           "height":  1000
+                                       },
+                       "observed":  "No horizontal overflow; camera and capture controls occupy distinct working columns.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-entrenamiento-1440.png",
+                                             "kind":  "image",
+                                             "sha256":  "725a6e5581049af591cd6dee9e25bb808dc07a7471e5d45b3491da1557725ab7"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-training-768",
+                       "status":  "pass",
+                       "state":  "Entrenamiento, tema claro, tablet",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  768,
+                                           "height":  1024
+                                       },
+                       "observed":  "No horizontal overflow; working regions stack at tablet width.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-entrenamiento-768.png",
+                                             "kind":  "image",
+                                             "sha256":  "95a026888f61aeefea21f0e9453429d158128e30f67423d1a07e07cc74f48488"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-training-390",
+                       "status":  "pass",
+                       "state":  "Entrenamiento, tema claro, mÃ³vil",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "No horizontal overflow; camera retains a usable minimum height and controls stack.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-entrenamiento-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "89da68cc2fc37ab6c6212e901a5d13f8bcccf97f7dba131034eadc66749de0e5"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-translation-1440",
+                       "status":  "pass",
+                       "state":  "TraducciÃ³n, tema claro, desktop",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  1440,
+                                           "height":  1000
+                                       },
+                       "observed":  "No horizontal overflow; camera input, pipeline stages and disabled action remain clear.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-traduccion-1440.png",
+                                             "kind":  "image",
+                                             "sha256":  "71fcf174e05f13f7af1a3cb934a86019aaadd16fc77aebaa8a971d085349d30c"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-translation-768",
+                       "status":  "pass",
+                       "state":  "TraducciÃ³n, tema claro, tablet",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  768,
+                                           "height":  1024
+                                       },
+                       "observed":  "No horizontal overflow; sections adapt to tablet width.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-traduccion-768.png",
+                                             "kind":  "image",
+                                             "sha256":  "6735a00c1999dba5ccde38148b39677c870b40acdb3aae3f5d63908c014db22c"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "responsive-translation-390",
+                       "status":  "pass",
+                       "state":  "TraducciÃ³n, tema claro, mÃ³vil",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "No horizontal overflow; pipeline explanations and disabled action remain readable.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-traduccion-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "c05f8446fedda518e8d108716dbc8ec896e554104bb26c05c2aaf21077a38c6a"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "theme-dark",
+                       "status":  "pass",
+                       "state":  "Dark theme on Inicio, Entrenamiento and TraducciÃ³n at 390px; axe run after theme settled",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "Theme toggle updates all three routes; axe reports zero violations in dark mode. Manual review found the carousel live counter and white outline on an opaque black band.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-inicio-dark-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "32a357cbafa4b1cb6ba1b517069b833bd549d30238ebbc1ab20d7980d7c8ec56"
+                                         },
+                                         {
+                                             "path":  "screenshots/final-entrenamiento-dark-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "95c3040a8d1bdc8d6c3c80a7cde63959e02d9a2b4d0656cb7e41b0709058f6b5"
+                                         },
+                                         {
+                                             "path":  "screenshots/final-traduccion-dark-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "ab38fd882ba059962b00ee6c9baf4b2b7083e287310f65a813b7cbcb0c1b5cce"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "keyboard-focus",
+                       "status":  "pass",
+                       "state":  "Keyboard Tab focus on brand link at 390px",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "Computed :focus-visible true with a 3px solid teal outline; visible in the capture.",
+                       "steps":  [
+                                     "Focused the Entrenamiento link and pressed Tab",
+                                     "Checked :focus-visible and computed outline",
+                                     "Inspected the resulting screenshot"
+                                 ],
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-keyboard-focus.png",
+                                             "kind":  "image",
+                                             "sha256":  "642fff7c9876d0b3b54f8de104bc29c4392ab639d727850e33d4c849b59e72f4"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "dialog-focus-escape",
+                       "status":  "pass",
+                       "state":  "InfoBubble open then closed with Escape",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "Dialog focuses its close control, Escape closes it, root inert is restored to false and focus returns to the opener.",
+                       "steps":  [
+                                     "Opened CÃ³mo funciona el proceso",
+                                     "Pressed Escape",
+                                     "Checked dialog absence, root inert and focused trigger"
+                                 ],
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-info-dialog-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "f16270581d9d71cb721b8c3cc26c83b74e344e26e3b84c9b01b2d51b005ea56a"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "menu-escape",
+                       "status":  "pass",
+                       "state":  "Mobile menu open and dismissed with Escape",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "Escape closes the menu and focus returns to the menu button.",
+                       "steps":  [
+                                     "Opened the menu",
+                                     "Pressed Escape",
+                                     "Checked the menu was closed and opener focused"
+                                 ],
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-menu-open-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "2f9cbec99d90c34fb6e307838c18977f8bb0bfc27e88f930a51352fe4e0d91f5"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "carousel-pause-resume",
+                       "status":  "pass",
+                       "state":  "Carousel controls at mobile width",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844
+                                       },
+                       "observed":  "Pause changes the control label to Reanudar; activating it again resumes the carousel. It starts paused when reduced motion is requested. The paused render shows one full image.",
+                       "steps":  [
+                                     "Activated Pausar carrusel",
+                                     "Inspected paused state after the slide settled",
+                                     "Activated Reanudar carrusel and observed the label return"
+                                 ],
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-carousel-paused-390.png",
+                                             "kind":  "image",
+                                             "sha256":  "04a68b2eac32625ca34ff3617e45ac774b5baa8452803b1471c63997fc487d45"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "reduced-motion",
+                       "status":  "pass",
+                       "state":  "Inicio with prefers-reduced-motion enabled",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser",
+                                           "width":  390,
+                                           "height":  844,
+                                           "reducedMotion":  true
+                                       },
+                       "observed":  "Hand scan animation and model transition computed to 0.01ms; splash intro is skipped for reduced-motion users.",
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-reduced-motion.png",
+                                             "kind":  "image",
+                                             "sha256":  "0873a0db8efead768223c63097478e587d09e0cf69a8ef6bb0e2723fb87b19c1"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "camera-mediapipe",
+                       "status":  "blocked",
+                       "state":  "Training page using browser fake camera feed",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser with fake media device",
+                                           "width":  1440,
+                                           "height":  1000
+                                       },
+                       "observed":  "getUserMedia succeeded; video dimensions were 320x240 and MediaPipe reached the ready session state. The supplied still frame yielded zero detected hands, so landmark overlay behavior could not be verified.",
+                       "steps":  [
+                                     "Started Chromium with fake media flags",
+                                     "Activated camera",
+                                     "Waited for session state and checked video dimensions and hand count"
+                                 ],
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-camera-virtual.png",
+                                             "kind":  "image",
+                                             "sha256":  "55fecaef2902f8714c532bd0c9d791297c09d478355ed048e2fd5595baf7551f"
+                                         }
+                                     ]
+                   },
+                   {
+                       "id":  "sample-capture-and-post",
+                       "status":  "blocked",
+                       "state":  "No hand landmarks in camera input",
+                       "environment":  {
+                                           "kind":  "browser",
+                                           "name":  "Chromium via Agent Browser with fake media device",
+                                           "width":  1440,
+                                           "height":  1000
+                                       },
+                       "observed":  "No valid sample could be recorded from the test frame, so the browser could not exercise POST /muestras end to end. Frontend sample-send tests and the backend API suite passed separately.",
+                       "steps":  [
+                                     "Waited for camera and MediaPipe readiness",
+                                     "Observed 0 hands and a sample count of 0",
+                                     "Did not submit an invalid or fabricated sample"
+                                 ],
+                       "artifacts":  [
+                                         {
+                                             "path":  "screenshots/final-camera-virtual.png",
+                                             "kind":  "image",
+                                             "sha256":  "55fecaef2902f8714c532bd0c9d791297c09d478355ed048e2fd5595baf7551f"
+                                         }
+                                     ]
+                   }
+               ],
+    "unresolved":  [
+                       "A real physical camera/gesture capture and UI POST /muestras flow remain unverified: the local virtual camera rendered video and loaded MediaPipe, but its test frame produced no hand landmarks."
+                   ]
+}

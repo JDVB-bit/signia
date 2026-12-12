@@ -1,0 +1,47 @@
+# 📦 .dockerignore — Backend SignIA
+#
+# Excluye archivos innecesarios del contexto de build Docker
+# para acelerar el build y evitar copiar secretos/datos locales.
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+venv/
+.venv/
+.env
+.env.local
+
+# Tests
+back/tests/__pycache__/
+back/.pytest_cache/
+
+# Datos y artefactos (no versionados, no necesarios en imagen)
+data/
+artefactos/
+*.sqlite
+*.db
+*.onnx
+*.pt
+*.npz
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Documentacion local
+*.md
+!.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db

@@ -13,12 +13,12 @@ const ESTILOS_POR_TAMANO = {
 }
 
 const ESTILOS_HABILITADO = 'hover:opacity-90'
-const ESTILOS_DESHABILITADO = 'cursor-not-allowed opacity-50'
+const ESTILOS_DESHABILITADO = 'cursor-not-allowed disabled:border-brand/25 disabled:bg-brand/10 disabled:text-brand/80 disabled:opacity-100'
 
 /** Boton comun del sitio. Siempre `type="button"` para no enviar formularios por accidente. */
 export default function Button({ children, variant = 'primary', size = 'md', onClick, disabled = false }) {
     const estadoVisual = disabled ? ESTILOS_DESHABILITADO : ESTILOS_HABILITADO
-    const className = `rounded-md font-semibold transition-opacity ${estadoVisual} ${ESTILOS_POR_TAMANO[size]} ${ESTILOS_POR_VARIANTE[variant]}`
+    const className = `min-h-11 rounded-full font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-200 ${estadoVisual} ${ESTILOS_POR_TAMANO[size]} ${ESTILOS_POR_VARIANTE[variant]}`
 
     return (
         <button type="button" className={className} onClick={onClick} disabled={disabled}>

@@ -22,7 +22,7 @@ export default function AvisoEstadoCamara({ estado, alActivar }) {
                 <button
                     type="button"
                     onClick={alActivar}
-                    className="rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                    className="min-h-11 rounded-full bg-brand px-5 py-2 text-sm font-semibold text-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:focus-visible:outline-teal-200"
                 >
                     Activar cámara
                 </button>
