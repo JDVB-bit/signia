@@ -44,3 +44,7 @@ __pycache__/
 *.sqlite
 *.db
 back/data/
+
+# Staging/build artifacts (local only)
+front/app/.staging/
+front/front/
